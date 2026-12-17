@@ -56,6 +56,7 @@ function showStories(){
   '<div class="story"><strong>'+(i+1)+'.</strong><div>'+question+'<div class="space">'+(answers?solution:'')+'</div></div></div>').join('')
 }
 function switchMode(words){
+ artMode(false)
  wordMode=words
  answers=false
  $('numbers').hidden=words
@@ -112,6 +113,7 @@ $('gen').onclick=()=>{wordMode?makeStories():generate();tell((wordMode?10:25)+' 
 $('key').onclick=()=>{answers=!answers;render()}
 $('printBtn').onclick=()=>window.print()
 function pdf(){
+ if(colouring)return colouringPDF()
  let p=wordMode?storyPDF():'BT /H 25 Tf 40 777 Td ('+$('title').textContent+') Tj ET BT /H 12 Tf 40 742 Td (Name) Tj 320 0 Td (Date) Tj ET 80 740 m 315 740 l 395 740 m 550 740 l S 1.3 w\n'
  if(!wordMode)items.forEach(([a,d,z],i)=>{
  let x=113+106*(i%5),y=673-135*Math.floor(i/5)

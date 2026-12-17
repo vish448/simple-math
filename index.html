@@ -17,10 +17,39 @@ select{color:inherit;background:#fff7fa;border:1px solid #eac9d8;border-radius:1
 .space{height:3.7cqw;width:41cqw;border-bottom:1px solid #ae939f;font-weight:bold;color:#a81653}
 @media screen and (max-width:600px){nav button{font-size:13px;padding:12px 6px;flex:auto}.paper:has(.stories){aspect-ratio:auto}.story{font-size:16px;margin-bottom:22px;gap:8px}.story strong{font-size:15px;width:22px}.space{height:30px;width:100%}.page:has(.stories) .row{font-size:12px}}
 @media print{nav{display:none}main{margin:0}}
+
+.tools #key,#pictureName{margin-right:auto;color:#b41959}
+#choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#choices button{flex-direction:column;padding:10px 4px;font-size:13px}
+#choices span{background-size:300% 200%;width:76px;aspect-ratio:1}
+#choices [aria-pressed=true]{box-shadow:inset 0 0 0 2px #c22269;border-color:#c22269;color:#ab134e}
+#choices button:hover{background:#fff;box-shadow:0 2px 10px #8c1d5420}
+#colourPage{height:100%;width:100%;display:grid;place-items:center;position:absolute;inset:0}
+#drawing{display:block;width:88%;height:auto}
+@media(max-width:780px){#choices{grid-template-columns:repeat(3,1fr);gap:5px}#choices span{width:55px}#pictureName{margin:auto}nav button{font-size:12px;flex:1 1 0;padding:10px 3px}#palette{padding:14px}#palette p{margin:6px 0 10px}#surprise{margin-top:10px;padding:12px}}
+#creator{margin-top:18px}#subject{display:block;width:100%;font:16px Arial;padding:12px;border:1px solid #deb5c8;border-radius:10px;margin:7px 0}
+#ideas,#results{display:flex;gap:5px;flex-wrap:wrap}#ideas button{font-size:12px;padding:7px 9px;border-radius:22px;color:#a71552}
+#creator p,#progress{font-size:13px;line-height:1.4;margin:10px 0;color:#704158}
+#createArt{margin:0;width:100%}#creator button:disabled{opacity:.65;cursor:wait}
+#results button{flex:1;min-width:0;padding:5px;flex-direction:column;font-size:12px}
+#results canvas{width:100%;height:auto}#results [aria-pressed=true]{outline:2px solid #c22269}
+#palette #choices{grid-template-columns:repeat(3,1fr);gap:6px}
+#palette #choices span{width:min(58px,100%)}#palette #choices button{font-size:12px;min-width:0}
+#pictureName{overflow-wrap:anywhere}#palette #surprise{margin:0;padding:7px 9px}
 </style>
 <header><strong class=flex><i>+ −<br>× =</i>Simple Math</strong><button id=schedule data-i="M4 5h16v16H4zM4 10h16M8 3v4m8-4v4M8 14h2m4 0h2m-8 3h2">Print schedule</button></header>
-<nav aria-label="Worksheet type"><button id=arithmetic aria-pressed=true>Addition &amp; Subtraction</button><button id=words aria-pressed=false>Word Problems</button></nav>
-<main><aside><h2 class=flex><svg viewBox="0 0 24 24" stroke="#c22269" stroke-width="2" fill="white"><path d="M2 7h20M2 17h20"/><circle cx="8" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></svg>Worksheet settings</h2>
+<nav aria-label="Worksheet type"><button id=arithmetic aria-pressed=true>Addition &amp; Subtraction</button><button id=words aria-pressed=false>Word Problems</button><button id=colour aria-pressed=false>Colouring Pages</button></nav>
+<main><aside id=palette hidden><h2>Create a colouring page</h2>
+<form id=creator>
+<label for=subject>Character or idea</label>
+<input id=subject required maxlength=70 placeholder="Barbie, Gabby or a space cat" autocomplete=off>
+<div id=ideas><button type=button>Barbie</button><button type=button>Gabby</button><button type=button id=surprise>Surprise me</button></div>
+<p>For grown-ups · Puter receives your idea and uses your account allowance for up to 3 images. Leave out personal details.</p>
+<button class=primary id=createArt>Connect to Puter</button>
+<div role=status id=progress></div>
+</form>
+<div id=results></div>
+<h3>Quick picks</h3><div id=choices></div></aside><aside id=settings><h2 class=flex><svg viewBox="0 0 24 24" stroke="#c22269" stroke-width="2" fill="white"><path d="M2 7h20M2 17h20"/><circle cx="8" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></svg>Worksheet settings</h2>
 <div id=numbers><h3>Number size</h3><div class=seg><button id=two class=on>2 digits</button><button id=three>3 digits</button></div>
 <hr><div class=row><b>Addition</b><output id=ap></output></div><input id=add aria-label="Addition percentage" type=range min=0 max=100 step=4 value=40><div class=row><small id=ac></small><small id=sc></small></div>
 <hr><div class=row><b>Borrowing</b><output id=bp></output></div><input id=borrow aria-label="Borrowing percentage" type=range value=80><small id=bc></small>
@@ -30,9 +59,9 @@ select{color:inherit;background:#fff7fa;border:1px solid #eac9d8;border-radius:1
 <p id=hint>One step with numbers up to 20.</p><hr>
 <div class=row><b>Word problems</b><b>10</b></div><p>Read each story. Write a number sentence and your answer.</p>
 </div><button id=gen class=primary data-i="M3 10a9 9 0 0 1 16-4l2 3m0-6v6h-6M21 14a9 9 0 0 1-16 4l-2-3m0 6v-6h6">Generate worksheet</button></aside>
-<section><div class=tools><button id=key data-i="M2 12Q12-4 22 12Q12 28 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0">Answer key</button><button id=share data-i="M12 15V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2">Share</button><button id=download data-i="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5">Download PDF</button><button id=printBtn class=primary data-i="M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6zM17 11h1">Print</button></div>
-<div class=board><div class=paper><div class=page><b id=title>Add and subtract</b>
+<section><div class=tools><b id=pictureName hidden aria-live=polite></b><button id=key data-i="M2 12Q12-4 22 12Q12 28 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0">Answer key</button><button id=share data-i="M12 15V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2">Share</button><button id=download data-i="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5">Download PDF</button><button id=printBtn class=primary data-i="M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6zM17 11h1">Print</button></div>
+<div class=board><div class=paper><div id=colourPage hidden><canvas role=img id=drawing width=1024 height=1024></canvas></div><div class=page id=mathPage><b id=title>Add and subtract</b>
 <svg class=art viewBox="0 0 140 80" stroke="#502239" stroke-width="2.3" stroke-linejoin="round" fill="#ffd452"><g transform="rotate(-32 70 40)"><path d="M16 40 38 26h70v28H38z"/><path fill="#ffe6bc" d="M16 40 38 26v28z"/><path fill="#502239" d="M16 40 24 35v10z"/><path fill="#ff999b" d="M104 26h10q19 14 0 28h-10z"/><path fill="#ff9dc6" d="M95 26h10v28H95z"/><path d="M61 34v5m17-5v5m-14 3q6 10 12 0" fill="none"/></g><path d="M24 5l4 10 9 3-9 3-4 10-3-10-10-3 10-3zM113 48l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#ff86b5"/><path d="M49 6l3 9m-10-1 5 5M89 60l3 10"/></svg>
 <div class=row>Name <div class=line></div>Date <div class=line></div></div><div class=grid id=grid></div></div></div></div></section></main>
 <dialog id=modal><div class=row><h2>Print schedule</h2><button onclick="modal.close()" aria-label=Close>×</button></div><p id=summary></p><div class=flex id=days></div><h3>Time on your Mac</h3><input type=time id=time value="15:28"><p>Queue one fresh A4 worksheet at this time. Allow a couple of minutes for printing.</p><button id=setup class=primary>Download Mac schedule</button><p>Open this site on your Mac or transfer the file to it. In Terminal, run</p><code>bash ~/Downloads/MathSchedule.sh</code><p>Select your printer. Keep the Mac signed in and awake. Installing replaces the earlier Simple Math print job. Changes require a new installation. The ChatGPT PDF schedule stays separate.</p><details><summary>Stop automatic printing</summary><p>Run this on the Mac</p><code>bash "$HOME/Library/Application Support/SimpleMath/print.sh" remove</code></details><p id=status></p></dialog><div role=status id=msg></div>
-<script src="app.js?v=stories1"></script></html>
+<script src="app.js?v=colour1"></script><script src="colour.js"></script><script src="custom.js"></script></html>

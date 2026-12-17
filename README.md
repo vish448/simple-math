@@ -55,6 +55,10 @@ bash "$HOME/Library/Application Support/SimpleMath/print.sh" remove
 
 This removes the scheduled job and leaves previously generated PDFs on the Mac. For troubleshooting, check `~/Library/Application Support/SimpleMath/errors.log`.
 
+## Colouring pages
+
+Open [Colouring Pages](https://simple-math-sepia.vercel.app/#colouring) and choose a quick pick to print without an account. For custom drawings, enter a character or use Surprise me, connect to Puter, sign in and create up to three options. Puter receives the idea and uses the signed-in account’s allowance. Select a thumbnail to print or download the page.
+
 ## Run locally
 
 The site uses plain HTML, CSS, and JavaScript. No build step is required. From the repository root, start a local HTTP server so the schedule template can load.
@@ -63,10 +67,13 @@ The site uses plain HTML, CSS, and JavaScript. No build step is required. From t
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [localhost:8000](http://localhost:8000). To deploy on a static host, serve these three files together from the same directory.
+Open [localhost:8000](http://localhost:8000). To deploy on a static host, serve the files below together from the same directory.
 
 | File | Purpose |
 | --- | --- |
 | `index.html` | Interface, pink theme, and A4 print layout |
 | `app.js` | Problem generation, answer key, PDF export, sharing, and schedule configuration |
 | `schedule.txt` | Template for the downloadable macOS print script |
+
+| `colour.js`, `colouring.png` | Quick picks and A4 picture export |
+| `custom.js` | Optional Puter generation and previews |
