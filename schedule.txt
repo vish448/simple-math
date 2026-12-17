@@ -1,0 +1,70 @@
+#!/bin/bash
+set -eu
+export PATH=/usr/bin:/bin:/usr/sbin:/sbin
+export TZ=America/Toronto
+dir="$HOME/Library/Application Support/SimpleMath"
+label=local.simplemath.weekdays
+plist="$HOME/Library/LaunchAgents/$label.plist"
+day=$(date +%F)
+generate(){
+/usr/bin/perl - "$day" <<'PERL'
+use strict;
+use Digest::SHA 'sha256_hex';
+my $day=shift;
+my @sets;
+my $min=__MIN__;
+my $limit=$min*10;
+my $sub=__SUB__;
+my $borrow=__BORROW__;
+for my $x ($min..($limit-1)){
+ for my $y ($min..$x){
+ push @{$sets[($x%10<$y%10 || ($min==100 && $x%100<$y%100))?0:1]}, "$x-$y" if $x>$y;
+ push @{$sets[2]}, "$x+$y" if $x+$y<=$limit;
+ }}
+sub mix {my $k=shift;return map {$_->[1]} sort {$a->[0] cmp $b->[0]} map {[sha256_hex("$day/$k/$_"),$_]} @_}
+my @items;
+for my $i (0..2){my @pool=mix($i,@{$sets[$i]});push @items,splice(@pool,0,($borrow,$sub-$borrow,25-$sub)[$i])}
+my $p="0.05 0.24 0.27 rg BT /H 24 Tf 36 785 Td (Add and subtract) Tj ET BT /R 12 Tf 36 753 Td (Name) Tj 329 0 Td (Date) Tj ET 74 751 m 318 751 l 398 751 m 558 751 l S 0 g 1.2 w\n";
+my $n=0;
+for(mix('order',@items)){
+ my ($top,$bottom)=/^(\d+)([+-]\d+)$/;
+ my $x=79+109.3*($n%5);my $y=681-137*int($n++/5);
+ $p.=sprintf "BT /C 29 Tf %.2f %d Td (%s) Tj -17.4 -29 Td (%s) Tj ET %.2f %d m %.2f %d l S\n",$x-($min==100?15.5:6.8),$y,$top,$bottom,$x-37,$y-37,$x+37,$y-37;
+}
+my @obj=('<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /H 4 0 R /R 5 0 R /C 6 0 R >> >> /Contents 7 0 R >>',(map {"<< /Type /Font /Subtype /Type1 /BaseFont /$_ >>"} qw(Helvetica-Bold Helvetica Courier-Bold)),"<< /Length ".length($p)." >>\nstream\n".$p."endstream");
+my $s="%PDF-1.4\n";my $xref="xref\n0 8\n0000000000 65535 f \n";my $i=0;
+for(@obj){$xref.=sprintf "%010d 00000 n \n",length($s);$s.=++$i." 0 obj\n$_\nendobj\n"}
+print $s,$xref,"trailer\n<< /Size 8 /Root 1 0 R >>\nstartxref\n",length($s),"\n%%EOF\n";
+PERL
+}
+case "${1:-}" in
+pdf) generate; exit;;
+run)
+ cd "$dir"
+ case " __DAYS__ " in *" $(date +%w) "*) ;; *) exit 0;; esac
+ [ "$(date +%H%M)" -ge __TIME__ ] || exit 0
+ [ ! -f "$day.sent" ] || exit 0
+ generate > "$day.pdf"
+ lp -d "$(cat queue)" -n 1 -o media=A4 "$day.pdf"
+ touch "$day.sent"; exit;;
+remove) launchctl bootout "gui/$UID/$label" || true; rm -f "$plist"; exit;;
+esac
+mkdir -p "$dir" "$HOME/Library/LaunchAgents"
+lpstat -p
+read -r -p 'Enter the exact printer queue name shown after printer above: ' q
+[[ "$q" =~ ^[A-Za-z0-9_.-]+$ ]] || exit 1
+lpstat -p "$q"
+cp "$0" "$dir/print.sh"
+echo "$q" > "$dir/queue"
+generate > "$dir/Preview.pdf"
+open "$dir/Preview.pdf"
+escaped=$(printf '%s' "$dir" | sed 's/\&/\&amp;/g;s/</\&lt;/g;s/>/\&gt;/g')
+{
+echo "<plist version='1.0'><dict><key>Label</key><string>$label</string><key>ProgramArguments</key><array><string>/bin/bash</string><string>$escaped/print.sh</string><string>run</string></array><key>StandardErrorPath</key><string>$escaped/errors.log</string><key>StartCalendarInterval</key><array>"
+for w in __DAYS__; do echo "<dict><key>Weekday</key><integer>$w</integer><key>Hour</key><integer>__H__</integer><key>Minute</key><integer>__M__</integer></dict>"; done
+echo '</array></dict></plist>'
+} > "$plist"
+plutil -lint "$plist"
+launchctl bootout "gui/$UID/$label" 2>/dev/null || true
+launchctl bootstrap "gui/$UID" "$plist"
+echo "Installed for selected days at __TIME__ local time."
