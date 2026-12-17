@@ -35,6 +35,7 @@ sheet.onload=()=>{
 sheet.onerror=()=>tell('Could not load the drawings. Reopen the page to try again.')
 sheet.src='colouring.png'
 function artMode(on){
+ if(typeof exitTracing==="function")exitTracing()
  colouring=on
  $('colour').setAttribute('aria-pressed',on)
  for(const id of ['settings','key','mathPage'])$(id).hidden=on
@@ -46,7 +47,7 @@ function artMode(on){
  }
 }
 $('colour').onclick=()=>artMode(true)
-if(location.hash==='#colouring')artMode(true)
+
 
 // Embed only the selected picture in the A4 PDF.
 function colouringPDF(){

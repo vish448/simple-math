@@ -1,14 +1,15 @@
 # Simple Math
 
-[Open Simple Math](https://simple-math-sepia.vercel.app/) · [Go straight to colouring pages](https://simple-math-sepia.vercel.app/#colouring)
+[Open Simple Math](https://simple-math-sepia.vercel.app/) · [Tracing Alphabet](https://simple-math-sepia.vercel.app/#tracing) · [Colouring Pages](https://simple-math-sepia.vercel.app/#colouring)
 
-Make a single A4 page for a child to solve or colour. Choose an activity, preview the page, then print, download or share it. Maths worksheets and the five built-in colouring pictures work without an account.
+Make a single A4 page for a child to solve, colour or trace. Choose an activity, preview the page, then print, download or share it. Maths worksheets, handwriting practice and the five built-in colouring pictures work without an account.
 
 | Activity | What fits on one page | What you can choose |
 | --- | --- | --- |
 | Addition & Subtraction | 25 vertical problems in a 5 × 5 grid | Number size, operation mix and borrowing |
 | Word Problems | 10 stories with space for number sentences and answers | Beginner, Intermediate or Advanced |
 | Colouring Pages | One black-and-white picture | A quick pick or a custom drawing |
+| Tracing Alphabet | Seven rows of four-line handwriting practice | Print or cursive, letter case, single letters or joined words |
 
 ## Addition & Subtraction
 
@@ -42,6 +43,27 @@ Choose a difficulty, then ask the child to write a number sentence and an answer
 4. Select a thumbnail. Only the selected picture appears in the printout or PDF.
 
 A grown-up should handle sign-in and review the drawings. Puter receives the idea and uses the signed-in account’s allowance for up to three images. Keep personal details out of the prompt. Quick picks remain available if the service is unavailable.
+
+## Tracing Alphabet
+
+Open [Tracing Alphabet](https://simple-math-sepia.vercel.app/#tracing) on a phone, tablet or computer. No sign-in is needed.
+
+1. Choose **Print** for separate letter shapes or **Cursive** for slanted letters with loops and connecting strokes.
+2. Choose **Aa** for pairs, **ABC** for capitals or **abc** for lowercase letters. Practise the whole alphabet or select one letter for repeated practice.
+3. For connected handwriting, choose **Cursive** and check **Practise joined words**. Each row has a model, a traceable copy and space to write independently. The words are *sun, hill, play, smile, kind, leaf* and *happy*.
+4. On mobile, tap **View worksheet** to jump to the preview and **Back to settings** to adjust it. Print on A4 or download the current sheet as a PDF.
+
+The thick pink lines mark the top and bottom of each row. Most small letters fit between the blue lines. Tall strokes reach the top pink line and tails extend below the lower blue line.
+
+### Pencil and tactile practice
+
+| Guide | How to use it |
+| --- | --- |
+| Dashed letters | Follow the strokes with a pencil. |
+| Solid guide for grooves | Press along the printed strokes and trace the indentations on the same side. |
+| Mirrored guide for raised letters | Press along the reversed letters, then flip the sheet left to right. Feel the raised letters on the blank side. The coloured lines stay on the back. |
+
+Standard printing produces a flat sheet. For tactile practice, an adult can place printer-compatible cardstock on craft foam and use a rounded embossing stylus. Test one letter with light pressure first.
 
 ## Print, download or share
 
@@ -101,3 +123,10 @@ Open [localhost:8000](http://localhost:8000). To deploy on a static host, serve 
 | `schedule.txt` | Template for the downloadable macOS print script |
 | `colour.js`, `colouring.png` | Quick picks and A4 picture export |
 | `custom.js` | Optional Puter generation and previews |
+| `tracing.js` | Print and cursive strokes, four-line preview, joined words and vector PDFs |
+
+### Optional local tools
+
+Run `node tools/ui-check.cjs` from the repository root with Node.js 22 or later to check tab switching and the default tracing export.
+
+To package a standalone preview, run `python3 tools/build-mobile.py`. Open `dist/Simple-Math-Mobile.html` locally or run `bash dist/Simple-Math-Mobile.command` on a Mac and open the displayed address on a phone on the same trusted home network. Keep Terminal open and press Control-C to stop sharing. The hosted site works without this step.

@@ -15,7 +15,7 @@ select{color:inherit;background:#fff7fa;border:1px solid #eac9d8;border-radius:1
 .story{display:flex;gap:1cqw;min-height:11cqw;font:2.34cqw/1.32 Arial;break-inside:avoid}
 .story strong{font: bold 2.4cqw Arial;width:4cqw;flex:none;color:#a81653}
 .space{height:3.7cqw;width:41cqw;border-bottom:1px solid #ae939f;font-weight:bold;color:#a81653}
-@media screen and (max-width:600px){nav button{font-size:13px;padding:12px 6px;flex:auto}.paper:has(.stories){aspect-ratio:auto}.story{font-size:16px;margin-bottom:22px;gap:8px}.story strong{font-size:15px;width:22px}.space{height:30px;width:100%}.page:has(.stories) .row{font-size:12px}}
+@media screen and (max-width:600px){nav button{font-size:13px;padding:12px 6px;flex:auto}.paper:has(.page:not([hidden]) .stories){aspect-ratio:auto}.story{font-size:16px;margin-bottom:22px;gap:8px}.story strong{font-size:15px;width:22px}.space{height:30px;width:100%}.page:has(.stories) .row{font-size:12px}}
 @media print{nav{display:none}main{margin:0}}
 
 .tools #key,#pictureName{margin-right:auto;color:#b41959}
@@ -36,10 +36,61 @@ select{color:inherit;background:#fff7fa;border:1px solid #eac9d8;border-radius:1
 #palette #choices{grid-template-columns:repeat(3,1fr);gap:6px}
 #palette #choices span{width:min(58px,100%)}#palette #choices button{font-size:12px;min-width:0}
 #pictureName{overflow-wrap:anywhere}#palette #surprise{margin:0;padding:7px 9px}
+#traceSheet{position:absolute;inset:0}
+#traceSheet svg{display:block;width:100%;height:100%}
+#tracePanel p,#tactile{color:#775569;font-size:14px;line-height:1.5;margin:9px 0}
+#cases button{font-size:19px;padding:10px}
+#focusLetter{width:100%;font:16px Arial;color:inherit;border:1px solid #e4bace;padding:11px;border-radius:10px;background:white}
+#styles label{display:flex;gap:7px;padding:8px 0;align-items:center;cursor:pointer;font-size:14px}
+#styles input{accent-color:#b31959;flex:none;width:16px;height:16px;margin:0}
+#tactile{background:#fff2f7;border-radius:12px;padding:12px}
+@media screen and (max-width:780px){nav{display:grid;grid-template-columns:1fr 1fr}nav button{font-size:14px}#tracePanel{padding:16px}}
+@media print{.paper:has(#traceSheet:not([hidden])){height:296mm;width:209mm;overflow:hidden}}
+#mobilePreview,#mobileBack{display:none}
+@media screen and (max-width:780px){
+ body{ -webkit-text-size-adjust:100% }
+ main,section,aside,.paper,nav button,.tools button,#pictureName{min-width:0}
+ button,#ideas button,#palette #surprise,select,#styles label{min-height:44px;touch-action:manipulation}
+ #styles label{padding:6px 0}#styles input{width:20px;height:20px}
+ input[type=range]{height:36px;margin:0}
+ #level,#subject,#focusLetter{font-size:16px}
+ #mobilePreview,#mobileBack{display:flex;width:100%;margin:10px auto}
+ #mobilePreview{margin-bottom:0}#mobileBack{max-width:550px}
+ #palette #choices button{overflow-wrap:anywhere}
+ .tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #pictureName{grid-column:1/-1}
+ .tools:has(#key[hidden]) #printBtn{grid-column:1/-1}
+ #days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+ #days button{padding:4px;font-size:12px}
+ .paper:has(.page:not([hidden]) .stories){aspect-ratio:auto}
+ .board{padding-bottom:max(14px,env(safe-area-inset-bottom))}
+ #msg{width:max-content;max-width:92vw;white-space:normal}
+}
+@media screen and (max-width:370px){header{padding:0 9px}header strong{font-size:17px}nav button{font-size:13px}header button{padding:6px;font-size:11px}}
 </style>
 <header><strong class=flex><i>+ −<br>× =</i>Simple Math</strong><button id=schedule data-i="M4 5h16v16H4zM4 10h16M8 3v4m8-4v4M8 14h2m4 0h2m-8 3h2">Print schedule</button></header>
-<nav aria-label="Worksheet type"><button id=arithmetic aria-pressed=true>Addition &amp; Subtraction</button><button id=words aria-pressed=false>Word Problems</button><button id=colour aria-pressed=false>Colouring Pages</button></nav>
-<main><aside id=palette hidden><h2>Create a colouring page</h2>
+<nav aria-label="Worksheet type"><button id=arithmetic aria-pressed=true>Addition &amp; Subtraction</button><button id=words aria-pressed=false>Word Problems</button><button id=colour aria-pressed=false>Colouring Pages</button><button id="trace" aria-pressed="false">Tracing Alphabet</button></nav>
+<main>
+<aside id="tracePanel" hidden>
+<h2>Tracing Alphabet</h2>
+<p>Trace the letters, then try one on your own.</p>
+<h3>Writing style</h3>
+<div id="writing" class="seg"><button class="on" aria-pressed="true">Print</button><button id="cursive" aria-pressed="false">Cursive</button></div>
+<label id="joinedLabel" hidden style="display:flex;align-items:center;gap:8px;min-height:46px"><input type="checkbox" id="joined" style="accent-color:#b31959;width:18px;height:18px">Practise joined words</label>
+<div id="alphabetOptions"><h3>Letter case</h3>
+<div class="seg" id="cases"><button data-case="both" class="on" aria-pressed="true">Aa</button><button data-case="upper" aria-pressed="false">ABC</button><button data-case="lower" aria-pressed="false">abc</button></div>
+<p id="caseText">Uppercase and lowercase</p>
+<h3><label for="focusLetter">Practice sheet</label></h3>
+<select id="focusLetter"><option value="">Whole alphabet</option></select>
+</div><h3>Tracing style</h3>
+<div id="styles">
+<label><input type="radio" name="stroke" value="dash" checked> Dashed letters</label>
+<label><input type="radio" name="stroke" value="groove"> Solid guide for grooves</label>
+<label><input type="radio" name="stroke" value="raised"> Mirrored guide for raised letters</label>
+</div>
+<div id="tactile" aria-live="polite"></div>
+<button id="mobilePreview">View worksheet ↓</button><button id="printTrace" class="primary">Print practice sheet</button>
+</aside><aside id=palette hidden><h2>Create a colouring page</h2>
 <form id=creator>
 <label for=subject>Character or idea</label>
 <input id=subject required maxlength=70 placeholder="Barbie, Gabby or a space cat" autocomplete=off>
@@ -59,9 +110,9 @@ select{color:inherit;background:#fff7fa;border:1px solid #eac9d8;border-radius:1
 <p id=hint>One step with numbers up to 20.</p><hr>
 <div class=row><b>Word problems</b><b>10</b></div><p>Read each story. Write a number sentence and your answer.</p>
 </div><button id=gen class=primary data-i="M3 10a9 9 0 0 1 16-4l2 3m0-6v6h-6M21 14a9 9 0 0 1-16 4l-2-3m0 6v-6h6">Generate worksheet</button></aside>
-<section><div class=tools><b id=pictureName hidden aria-live=polite></b><button id=key data-i="M2 12Q12-4 22 12Q12 28 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0">Answer key</button><button id=share data-i="M12 15V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2">Share</button><button id=download data-i="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5">Download PDF</button><button id=printBtn class=primary data-i="M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6zM17 11h1">Print</button></div>
-<div class=board><div class=paper><div id=colourPage hidden><canvas role=img id=drawing width=1024 height=1024></canvas></div><div class=page id=mathPage><b id=title>Add and subtract</b>
+<section id="sheetArea"><div class=tools><b id=pictureName hidden aria-live=polite></b><button id=key data-i="M2 12Q12-4 22 12Q12 28 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0">Answer key</button><button id=share data-i="M12 15V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2">Share</button><button id=download data-i="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5">Download PDF</button><button id=printBtn class=primary data-i="M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6zM17 11h1">Print</button></div>
+<div class=board><div class=paper><div id="traceSheet" hidden></div><div id=colourPage hidden><canvas role=img id=drawing width=1024 height=1024></canvas></div><div class=page id=mathPage><b id=title>Add and subtract</b>
 <svg class=art viewBox="0 0 140 80" stroke="#502239" stroke-width="2.3" stroke-linejoin="round" fill="#ffd452"><g transform="rotate(-32 70 40)"><path d="M16 40 38 26h70v28H38z"/><path fill="#ffe6bc" d="M16 40 38 26v28z"/><path fill="#502239" d="M16 40 24 35v10z"/><path fill="#ff999b" d="M104 26h10q19 14 0 28h-10z"/><path fill="#ff9dc6" d="M95 26h10v28H95z"/><path d="M61 34v5m17-5v5m-14 3q6 10 12 0" fill="none"/></g><path d="M24 5l4 10 9 3-9 3-4 10-3-10-10-3 10-3zM113 48l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#ff86b5"/><path d="M49 6l3 9m-10-1 5 5M89 60l3 10"/></svg>
-<div class=row>Name <div class=line></div>Date <div class=line></div></div><div class=grid id=grid></div></div></div></div></section></main>
+<div class=row>Name <div class=line></div>Date <div class=line></div></div><div class=grid id=grid></div></div></div></div><button id="mobileBack">↑ Back to settings</button></section></main>
 <dialog id=modal><div class=row><h2>Print schedule</h2><button onclick="modal.close()" aria-label=Close>×</button></div><p id=summary></p><div class=flex id=days></div><h3>Time on your Mac</h3><input type=time id=time value="15:28"><p>Queue one fresh A4 worksheet at this time. Allow a couple of minutes for printing.</p><button id=setup class=primary>Download Mac schedule</button><p>Open this site on your Mac or transfer the file to it. In Terminal, run</p><code>bash ~/Downloads/MathSchedule.sh</code><p>Select your printer. Keep the Mac signed in and awake. Installing replaces the earlier Simple Math print job. Changes require a new installation. The ChatGPT PDF schedule stays separate.</p><details><summary>Stop automatic printing</summary><p>Run this on the Mac</p><code>bash "$HOME/Library/Application Support/SimpleMath/print.sh" remove</code></details><p id=status></p></dialog><div role=status id=msg></div>
-<script src="app.js?v=colour1"></script><script src="colour.js"></script><script src="custom.js"></script></html>
+<script src="app.js"></script><script src="colour.js"></script><script src="custom.js"></script><script src="tracing.js"></script></html>
