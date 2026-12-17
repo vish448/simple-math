@@ -2,9 +2,16 @@
 
 [Open the worksheet generator](https://simple-math-sepia.vercel.app)
 
-Create a one-page A4 worksheet with 25 vertical addition and subtraction problems. Parents and teachers can print a blank copy, share a PDF, and keep a matching answer key.
+Create a one-page A4 worksheet with arithmetic exercises or word problems. Parents and teachers can print a blank copy, share a PDF, and keep a matching answer key.
 
-## Make a worksheet
+## Choose a worksheet
+
+- **Addition & Subtraction** creates 25 vertical questions and supports the Mac print schedule.
+- **Word Problems** creates 10 stories. Beginner uses one step up to 20. Intermediate uses two-digit numbers. Advanced uses two steps with both operations. All answers fall between 1 and 100.
+
+Select **Answer key** to see a number sentence for each story. Print, download, and share work in either tab.
+
+## Make an arithmetic worksheet
 
 1. Choose **2 digits** or **3 digits**. Answers stay between 1 and 100 or between 1 and 1,000, respectively.
 2. Set **Addition** to choose the percentage of addition problems. The remaining problems are subtraction.
